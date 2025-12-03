@@ -1,0 +1,32 @@
+Connection: hyMSHij-CBzBY-pUAAAG
+Connection: Rzs3FzxHaX3e5SIqAAAH
+Connection: qYamjNIocbi6vtHZAAAI
+Connection: BCttIEW73vj-vUwvAAAJ
+Connection: EYxnUTOHDLn0aeHCAAAK
+Connection: EWmUiwArLdHGzOoOAAAL
+Received test-event: {"msg":"Hello from test"}
+Connection: QJZ6tpcJoSKSllZsAAAN
+Connection: zZev2nUlBpCUEza-AAAS
+Connection: -qGj3qib9LA0ExkKAAAT
+Connection: Sgf1uF3HreVaw9tMAAAU
+Connection: z5uGIe5ymofiG1J6AAAV
+Received test-event: {"msg":"Hello from test"}
+Connection: B_1aWuY_1PGNJ61HAAAY
+Connection: HoCDYWhZxEKK-_2AAAAZ
+Connection: lv_d2wWrSD9sOriuAAAb
+Connection: W4qvsB1LJvEP2GXhAAAd
+Connection: 1OOZiniOvRiUbH9hAAAf
+Connection: JTCiNjtYQL-aQOr7AAAh
+Received register-patient event: {"hospitalId":null,"name":"Krishna saruk","age":"4","gender":"Male","phone":"09834514884","address":"Ambajogai\nPrayag Nivas","patientType":"Follow-up","opdIpd":"OPD","department":"General","doctorId":null,"reason":"","cost":500}
+Connection: 0nsm73nJBJDtzEThAAAj
+Connection: mc-NjxjZ7dwdSa19AAAl
+Connection: wKVQ2m_jlgccvjngAAAn
+Connection: o7VJb88ObA8Ll7zzAAAp
+Connection: mf_se7l0UsmJRDUGAAAr
+Connection: FMcJVOxSFkZOIwpJAAAt
+Received test-event: {"msg":"Submit handler running"}
+Received register-patient event: {"name":"Hardcoded Test","hospitalId":"000000000000000000000000"}
+Received register-patient event: {"hospitalId":null,"name":"Krishna Saruk","age":"4","gender":"Male","phone":"09834514884","address":"Ambajogai\nPrayag Nivas","patientType":"Follow-up","opdIpd":"OPD","department":"General","doctorId":null,"reason":"","cost":500}
+Connection: gk01W1y79lk6M7dXAAAv
+Connection: pKZQbAMRO7H5wVZdAAAx
+Connection: NSt_26N4b95QGM7tAAAz

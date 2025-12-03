@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Registration - MedFlow Pro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Default Dark Theme Variables */
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --accent: #10b981;
+            --bg-body: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: rgba(15, 23, 42, 0.6);
+            --input-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --step-inactive-bg: rgba(255, 255, 255, 0.1);
+            --step-inactive-text: #64748b;
+        }
+
+        [data-theme="light"] {
+            /* Light Theme Overrides */
+            --bg-body: #f0f9ff;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #ffffff;
+            --input-border: #e2e8f0;
+            --primary-glow: rgba(59, 130, 246, 0.2);
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --step-inactive-bg: #e2e8f0;
+            --step-inactive-text: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Ambient Background */
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.15), transparent 25%);
+            pointer-events: none;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 48px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--card-shadow);
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .brand-logo span {
+            color: var(--primary);
+        }
+
+        .register-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .register-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Step Indicator */
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--step-inactive-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--step-inactive-text);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .step.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .step.completed {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Form Sections */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .form-section h3 {
+            margin-bottom: 24px;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 12px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .gap-2 {
+            gap: 12px;
+        }
+
+        /* Success State */
+        .success-message {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            animation: bounce 1s infinite;
+        }
+
+        .password-display {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px dashed var(--primary);
+            margin: 24px 0;
+        }
+
+        .password-code {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 4px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            margin: 16px 0;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 8px;
+            text-align: left;
+            margin: 24px 0;
+            color: var(--text-main);
+        }
+
+        .alert-info code {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 20;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-light"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+        ☀️
+    </button>
+
+    <div class="register-container">
+        <div class="glass-card">
+            <div class="register-header">
+                <div class="brand-logo">MedFlow<span>Pro</span></div>
+                <h2>Register Your Hospital</h2>
+                <p>Start your 30-day free trial</p>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+            </div>
+
+            <!-- Step 1: Hospital Details -->
+            <div class="form-section active" id="section1">
+                <h3>Hospital Information</h3>
+                <form id="hospitalForm">
+                    <div class="form-group">
+                        <label>Hospital Name *</label>
+                        <input type="text" class="form-control" id="hospitalName"
+                            placeholder="e.g., City General Hospital" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" class="form-control" id="hospitalEmail" placeholder="admin@hospital.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" class="form-control" id="hospitalPhone" placeholder="Contact number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea class="form-control" id="hospitalAddress" rows="2"
+                            placeholder="Hospital address"></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                        Continue →
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Admin User -->
+            <div class="form-section" id="section2">
+                <h3>Create Admin Account</h3>
+                <form id="adminForm">
+                    <div class="form-group">
+                        <label>Admin Username *</label>
+                        <input type="text" class="form-control" id="adminUsername" placeholder="admin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Admin Email</label>
+                        <input type="email" class="form-control" id="adminEmail" placeholder="admin@hospital.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" class="form-control" id="adminPassword" placeholder="Strong password"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password *</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter password"
+                            required>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(1)">
+                            ← Back
+                        </button>
+                        <button type="button" class="btn btn-primary" style="flex: 1;" onclick="registerHospital()">
+                            Complete Registration
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 3: Success -->
+            <div class="form-section" id="section3">
+                <div class="success-message">
+                    <div class="success-icon">🎉</div>
+                    <h2>Registration Successful!</h2>
+                    <p style="color: var(--text-muted); margin: 16px 0;">Your hospital has been registered successfully.
+                    </p>
+
+                    <div class="password-display">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">
+                            Your Monthly Access Code
+                        </div>
+                        <div class="password-code" id="displayPassword">----·----</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">
+                            Save this code - you'll need it to login
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>📋 Next Steps:</strong>
+                        <ol style="margin: 12px 0 0 20px; line-height: 1.8;">
+                            <li>Save your access code above</li>
+                            <li>Login at <code>/login.html</code></li>
+                            <li>Start using the system</li>
+                        </ol>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="window.location.href='/login.html'">
+                        Go to Login →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        // Theme Toggle Logic
+        const toggleBtn = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const initialTheme = savedTheme || systemTheme;
+
+        setTheme(initialTheme);
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Existing Registration Logic
+        let currentStep = 1;
+        let hospitalData = {};
+
+        function nextStep(step) {
+            // Validate current step
+            if (step === 2) {
+                const name = document.getElementById('hospitalName').value;
+                const email = document.getElementById('hospitalEmail').value;
+
+                if (!name || !email) {
+                    showToast('Error', 'Please fill required fields', 'error');
+                    return;
+                }
+
+                hospitalData.name = name;
+                hospitalData.email = email;
+                hospitalData.phone = document.getElementById('hospitalPhone').value;
+                hospitalData.address = document.getElementById('hospitalAddress').value;
+            }
+
+            // Update UI
+            document.getElementById(`section${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.add('completed');
+
+            currentStep = step;
+
+            document.getElementById(`section${step}`).classList.add('active');
+            document.getElementById(`step${step}`).classList.add('active');
+        }
+
+        function prevStep(step) {
+            document.getElementById(`section${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+
+            currentStep = step;
+
+            document.getElementById(`section${step}`).classList.add('active');
+            document.getElementById(`step${step}`).classList.add('active');
+            document.getElementById(`step${step}`).classList.remove('completed');
+        }
+
+        async function registerHospital() {
+            const username = document.getElementById('adminUsername').value;
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!username || !password) {
+                showToast('Error', 'Please fill required fields', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Error', 'Passwords do not match', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('Error', 'Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/hospitals/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        hospital: hospitalData,
+                        admin: { username, email, password }
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('displayPassword').textContent = data.password;
+                    nextStep(3);
+                    showToast('Success!', 'Hospital registered successfully', 'success');
+                } else {
+                    showToast('Error', data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showToast('Error', 'Failed to register hospital', 'error');
+            }
+        }
+    </script>
+
+</body>
+
+</html>
